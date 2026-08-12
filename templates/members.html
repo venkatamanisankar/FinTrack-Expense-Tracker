@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h2>Family Members</h2>
+
+<h3>Add Member</h3>
+
+<form action="/add_member" method="post">
+
+    <input name="name" placeholder="Member Name" required>
+    <br><br>
+
+    <input name="relation" placeholder="Relation" required>
+    <br><br>
+
+    <input type="email" name="email" placeholder="Email" required>
+    <br><br>
+
+    <input type="password" name="password" placeholder="Password" required>
+    <br><br>
+
+    <button>Add Member</button>
+
+</form>
+
+<hr>
+
+<h3>Member List</h3>
+
+<table border="1">
+
+    <tr>
+        <th>Name</th>
+        <th>Relation</th>
+        <th>Email</th>
+        <th>Status</th>
+        <th>Action</th>
+    </tr>
+
+    {% for m in members %}
+    <tr>
+
+        <td>{{ m.name }}</td>
+
+        <td>{{ m.relation }}</td>
+
+        <td>{{ m.email }}</td>
+
+        <td>
+            {% if m.active %}
+                Active
+            {% else %}
+                Inactive
+            {% endif %}
+        </td>
+
+        <td>
+            <a href="/delete_member/{{ m.id }}">
+                <button type="button">Remove</button>
+            </a>
+        </td>
+
+    </tr>
+    {% endfor %}
+
+</table>
+
+<br><br>
+
+<a href="/family_dashboard">
+    <button type="button">Back</button>
+</a>
+
+{% endblock %}

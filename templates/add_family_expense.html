@@ -1,0 +1,102 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h2>Add Family Expense</h2>
+
+<form action="/add_family_expense" method="post">
+
+<select name="member">
+{% for m in members %}
+<option value="{{ m.name }}">{{ m.name }} ({{ m.relation }})</option>
+{% endfor %}
+</select>
+<select name="member" required>
+{% for m in members %}
+<option value="{{ m.name }}">{{ m.name }} ({{ m.relation }})</option>
+{% endfor %}
+</select>
+
+<br><br>
+
+<br><br>
+
+<select name="category" required>
+
+<option value="">Select Category</option>
+
+<option>🍔 Food</option>
+<option>🚗 Travel</option>
+<option>🏠 Rent</option>
+<option>🛍 Shopping</option>
+<option>💊 Medical</option>
+<option>🎓 Education</option>
+<option>💡 Bills</option>
+<option>🎬 Entertainment</option>
+<option>📱 Recharge/Internet</option>
+<option>💼 Work/Office</option>
+<option>📦 Other</option>
+
+</select>
+
+<br><br>
+
+<input type="number" name="amount" placeholder="Amount" required>
+<br><br>
+<hr>
+
+<h3>💸 Split Expense</h3>
+
+<label>Paid By:</label>
+
+<select name="paid_by">
+
+{% for m in members %}
+
+<option value="{{ m.name }}">
+    {{ m.name }}
+</option>
+
+{% endfor %}
+
+</select>
+
+<br><br>
+
+<label>Split Between:</label>
+
+<br>
+
+{% for m in members %}
+
+<input type="checkbox"
+name="split_members"
+value="{{ m.name }}">
+
+{{ m.name }}
+
+<br>
+
+{% endfor %}
+
+<br>
+
+<input type="date" name="date" required>
+<br><br>
+
+<select name="payment_mode">
+<option>Cash</option>
+<option>UPI</option>
+<option>Card</option>
+</select>
+
+<br><br>
+
+<input name="notes" placeholder="Notes">
+
+<br><br>
+
+<button>Add Expense</button>
+
+</form>
+
+{% endblock %}

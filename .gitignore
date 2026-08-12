@@ -1,0 +1,13 @@
+venv/
+__pycache__/
+instance/
+build/
+dist/
+*.pyc
+*.db
+*.sqlite
+*.sqlite3
+*.pdf
+*.png
+.env
+FinTrack_complete_fixed.py

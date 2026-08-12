@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h2>Set Budget</h2>
+
+<form action="/set_budget" method="post">
+
+<input type="number" name="amount" placeholder="Enter Budget" required>
+
+<br><br>
+
+<button>Save Budget</button>
+
+</form>
+
+{% endblock %}

@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h2>Edit Expense</h2>
+
+<form action="/update_expense/{{ exp.id }}" method="post">
+
+<input name="category" value="{{ exp.category }}">
+<br><br>
+
+<input name="amount" value="{{ exp.amount }}">
+<br><br>
+
+<input type="date" name="date" value="{{ exp.date }}">
+<br><br>
+
+<input name="payment_mode" value="{{ exp.payment_mode }}">
+<br><br>
+
+<input name="notes" value="{{ exp.notes }}">
+<br><br>
+
+<button>Update</button>
+
+</form>
+
+{% endblock %}

@@ -1,0 +1,532 @@
+{% extends "base.html" %}
+{% block content %}
+
+<!-- SUMMARY -->
+<div class="summary-grid">
+
+<div class="summary-box">
+<h2>👨‍👩‍👧</h2>
+<h3>Total Expense</h3>
+<p>₹{{ total }}</p>
+</div>
+
+<div class="summary-box">
+<h2>🎯</h2>
+<h3>Budget</h3>
+<p>₹{{ budget }}</p>
+</div>
+
+<div class="summary-box">
+<h2>💵</h2>
+<h3>Remaining</h3>
+<p>₹{{ remaining }}</p>
+</div>
+
+<div class="summary-box">
+<h2>📊</h2>
+<h3>Used</h3>
+<p>{{ percent }}%</p>
+</div>
+
+</div>
+
+<!-- MONTHLY COMPARISON -->
+<div class="card">
+
+<h2>📈 Monthly Comparison</h2>
+
+<p>
+<b>This Month:</b>
+₹{{ this_month_total }}
+</p>
+
+<p>
+<b>Last Month:</b>
+₹{{ last_month_total }}
+</p>
+
+<p>
+{{ comparison_text }}
+</p>
+
+</div>
+
+<!-- SMART INSIGHT -->
+<div class="card">
+
+<h2>🤖 Smart Insight</h2>
+
+<p style="
+font-size:18px;
+font-weight:bold;
+">
+{{ insight }}
+</p>
+
+</div>
+
+<!-- WARNINGS -->
+{% if percent > 80 and percent < 100 %}
+<p style="color:orange;">
+⚠ Warning!
+</p>
+{% endif %}
+
+{% if percent >= 100 %}
+<p style="color:red;">
+🚨 Budget Exceeded!
+</p>
+{% endif %}
+
+<!-- ALERTS -->
+<div class="card">
+
+<h2>🔔 Family Alerts</h2>
+
+{% if alerts %}
+
+{% for a in alerts %}
+
+<p style="color:red;">
+{{ a }}
+</p>
+
+{% endfor %}
+
+{% else %}
+
+<p>
+✅ No alerts
+</p>
+
+{% endif %}
+
+</div>
+
+<!-- ACTION BUTTONS -->
+<div class="card">
+
+<h2>👨‍👩‍👧 Family Dashboard</h2>
+
+<a href="/family_budget">
+<button>
+🎯 Set Family Budget
+</button>
+</a>
+
+<a href="/calendar_view?mode=family">
+<button>
+📅 Calendar View
+</button>
+</a>
+
+<a href="/category_budget?mode=family">
+<button>
+📊 Category Limits
+</button>
+</a>
+
+<a href="/add_family_expense_page">
+<button>
+➕ Add Expense
+</button>
+</a>
+
+<a href="/family_accounts">
+    <button>Family Accounts</button>
+</a>
+
+<a href="/member_budget">
+<button>
+💰 Member Budget
+</button>
+</a>
+
+</div>
+
+<!-- FILTER -->
+<div class="card">
+
+<h2>🔍 Filter Expenses</h2>
+
+<form method="get"
+action="/family_dashboard">
+
+<select name="member">
+
+<option value="">
+All Members
+</option>
+
+{% for m in m_labels %}
+<option>{{ m }}</option>
+{% endfor %}
+
+</select>
+
+<select name="category">
+
+<option value="">
+All Categories
+</option>
+
+<option>🍔 Food</option>
+<option>🚗 Travel</option>
+<option>🏠 Rent</option>
+<option>🛍 Shopping</option>
+<option>💊 Medical</option>
+<option>🎓 Education</option>
+<option>💡 Bills</option>
+<option>🎬 Entertainment</option>
+<option>📱 Recharge/Internet</option>
+<option>💼 Work/Office</option>
+<option>📦 Other</option>
+
+</select>
+
+<input type="date"
+name="from_date">
+
+<input type="date"
+name="to_date">
+
+<button>
+Apply Filter
+</button>
+
+</form>
+
+</div>
+
+<!-- SETTLEMENT -->
+<div class="card">
+
+<h2>💸 Settlements</h2>
+
+{% if balances %}
+
+{% for person, amt in balances.items() %}
+
+<p>
+{{ person }} → ₹{{ amt }}
+</p>
+
+{% endfor %}
+
+{% else %}
+
+<p>
+✅ No settlements
+</p>
+
+{% endif %}
+
+</div>
+
+<!-- EXPENSE TABLE -->
+<div class="card">
+
+<h2>📋 Family Expenses</h2>
+
+<table>
+
+<tr>
+<th>Member</th>
+<th>Category</th>
+<th>Amount</th>
+<th>Date</th>
+<th>Payment</th>
+<th>Notes</th>
+<th>Added By</th>
+<th>Action</th>
+</tr>
+
+{% if expenses|length == 0 %}
+
+<tr>
+<td colspan="7">
+📭 No expenses added yet
+</td>
+</tr>
+
+{% endif %}
+
+{% for exp in expenses %}
+
+<tr>
+
+<td>{{ exp.member }}</td>
+<td>{{ exp.category }}</td>
+<td>₹{{ exp.amount }}</td>
+<td>{{ exp.date }}</td>
+<td>{{ exp.payment_mode }}</td>
+<td>{{ exp.notes }}</td>
+<td>{{ exp.added_by }}</td>
+
+<td>
+
+<a href="/edit_family_expense/{{ exp.id }}">
+<button>
+✏ Edit
+</button>
+</a>
+
+<a href="/delete_family_expense/{{ exp.id }}"
+onclick="return confirm('Delete expense?')">
+
+<button style="
+background:red;
+color:white;
+">
+
+🗑 Delete
+
+</button>
+
+</a>
+
+</td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+<br>
+
+{% if total_expenses > 5 %}
+
+<a href="/all_family_expenses">
+
+<button>
+📂 View More
+</button>
+
+</a>
+
+{% endif %}
+
+</div>
+
+<!-- MEMBER BUDGET -->
+<div class="card">
+
+<h2>💰 Member Budget Status</h2>
+
+<table>
+
+<tr>
+<th>Member</th>
+<th>Spent</th>
+<th>Budget</th>
+<th>Status</th>
+</tr>
+
+{% for m, spent in member_budget_data.items() %}
+
+<tr>
+
+<td>{{ m }}</td>
+<td>₹{{ spent }}</td>
+<td>₹{{ budget_map.get(m, 0) }}</td>
+
+<td>
+
+{% if spent > budget_map.get(m, 0) %}
+
+<span style="color:red;">
+Exceeded
+</span>
+
+{% elif spent > budget_map.get(m, 0) * 0.8 %}
+
+<span style="color:orange;">
+Warning
+</span>
+
+{% else %}
+
+<span style="color:green;">
+Safe
+</span>
+
+{% endif %}
+
+</td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+</div>
+
+<!-- CATEGORY CHART -->
+<div class="card">
+
+<h2>📊 Expense Distribution</h2>
+
+<div style="
+width:400px;
+height:400px;
+margin:auto;
+">
+
+<canvas id="chart"></canvas>
+
+</div>
+
+</div>
+
+<!-- MEMBER CHART -->
+<div class="card">
+
+<h2>👥 Member-wise Spending</h2>
+
+<div style="
+width:400px;
+height:400px;
+margin:auto;
+">
+
+<canvas id="memberChart"></canvas>
+
+</div>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+
+const labels =
+{{ labels | tojson }};
+
+const values =
+{{ values | tojson }};
+
+const mLabels =
+{{ m_labels | tojson }};
+
+const mValues =
+{{ m_values | tojson }};
+
+if (labels.length > 0) {
+
+new Chart(
+document.getElementById(
+'chart'
+), {
+
+type:'pie',
+
+data:{
+labels:labels,
+datasets:[{
+data:values
+}]
+}
+
+});
+
+}
+
+if (mLabels.length > 0) {
+
+new Chart(
+document.getElementById(
+'memberChart'
+), {
+
+type:'pie',
+
+data:{
+labels:mLabels,
+datasets:[{
+data:mValues
+}]
+}
+
+});
+
+}
+
+</script>
+
+<!-- MONTHLY TREND -->
+<div class="card">
+
+<h2>📈 Monthly Spending Trend</h2>
+
+<div style="
+width:500px;
+height:400px;
+margin:auto;
+">
+
+<canvas id="familyTrendChart">
+</canvas>
+
+</div>
+
+</div>
+
+<script>
+
+new Chart(
+document.getElementById(
+'familyTrendChart'
+), {
+
+type:'line',
+
+data:{
+
+labels:
+{{ monthly_labels | tojson }},
+
+datasets:[{
+
+label:
+'Family Monthly Spending',
+
+data:
+{{ monthly_values | tojson }},
+
+fill:false,
+tension:0.3
+
+}]
+
+}
+
+});
+
+</script>
+
+<br>
+
+<a href="/family_report">
+<button>
+📄 Download Report
+</button>
+</a>
+
+<a href="/mode">
+<button>
+🔄 Switch Mode
+</button>
+</a>
+
+<a href="/logout"
+onclick="return confirmLogout();">
+
+<button>
+🚪 Logout
+</button>
+
+</a>
+
+{% endblock %}

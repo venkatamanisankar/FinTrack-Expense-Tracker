@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="card">
+
+<h2>💳 Category Budget</h2>
+
+<form method="post" action="/set_category_budget">
+
+<input
+type="hidden"
+name="mode"
+value="{{ mode }}">
+
+<select name="category" required>
+
+<option value="">
+Select Category
+</option>
+
+<option>🍔 Food</option>
+<option>🚗 Travel</option>
+<option>🏠 Rent</option>
+<option>🛍 Shopping</option>
+<option>💊 Medical</option>
+<option>🎓 Education</option>
+<option>💡 Bills</option>
+<option>🎬 Entertainment</option>
+<option>📱 Recharge/Internet</option>
+<option>💼 Work/Office</option>
+<option>📦 Other</option>
+
+</select>
+
+<br><br>
+
+<input
+type="number"
+name="amount"
+placeholder="Enter Limit">
+
+<br><br>
+
+<button type="submit">
+Set Limit
+</button>
+
+</form>
+
+</div>
+
+{% endblock %}

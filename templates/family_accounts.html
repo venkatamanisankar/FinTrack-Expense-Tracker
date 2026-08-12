@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2>Family Accounts</h2>
+
+<table border="1">
+
+<tr>
+    <th>Name</th>
+    <th>Email</th>
+    <th>Role</th>
+</tr>
+
+{% for m in members %}
+
+<tr>
+    <td>{{ m.name }}</td>
+    <td>{{ m.email }}</td>
+    <td>{{ m.role }}</td>
+</tr>
+
+{% endfor %}
+
+</table>
+
+<br><br>
+
+<a href="/family_dashboard">
+    <button>Back</button>
+</a>
+
+{% endblock %}

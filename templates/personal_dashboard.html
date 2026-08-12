@@ -1,0 +1,382 @@
+{% extends "base.html" %}
+{% block content %}
+
+<!-- SUMMARY -->
+<div class="summary-grid">
+
+<div class="summary-box">
+<h2>💰</h2>
+<h3>Total Expense</h3>
+<p>₹{{ total }}</p>
+</div>
+
+<div class="summary-box">
+<h2>🎯</h2>
+<h3>Budget</h3>
+<p>₹{{ budget }}</p>
+</div>
+
+<div class="summary-box">
+<h2>💵</h2>
+<h3>Remaining</h3>
+<p>₹{{ remaining }}</p>
+</div>
+
+<div class="summary-box">
+<h2>📊</h2>
+<h3>Used</h3>
+<p>{{ percent }}%</p>
+</div>
+
+</div>
+
+<!-- MONTHLY COMPARISON -->
+<div class="card">
+
+<h2>📈 Monthly Comparison</h2>
+
+<p>
+<b>This Month:</b>
+₹{{ this_month_total }}
+</p>
+
+<p>
+<b>Last Month:</b>
+₹{{ last_month_total }}
+</p>
+
+<p>
+{{ comparison_text }}
+</p>
+
+</div>
+
+<!-- SMART INSIGHT -->
+<div class="card">
+
+<h2>🤖 Smart Insight</h2>
+
+<p style="
+font-size:18px;
+font-weight:bold;
+">
+
+{{ insight }}
+
+</p>
+
+</div>
+
+<!-- WARNINGS -->
+{% if percent > 80 and percent < 100 %}
+<p style="color:orange;">
+⚠ Warning!
+</p>
+{% endif %}
+
+{% if percent >= 100 %}
+<p style="color:red;">
+🚨 Budget Exceeded!
+</p>
+{% endif %}
+
+<!-- ACTIONS -->
+<div class="card">
+
+<h2>🏠 Personal Dashboard</h2>
+
+<a href="/calendar_view?mode=personal">
+<button>📅 Calendar View</button>
+</a>
+
+<a href="/budget">
+<button>🎯 Set Budget</button>
+</a>
+
+<a href="/category_budget?mode=personal">
+<button>📊 Category Limits</button>
+</a>
+
+<a href="/add_expense_page">
+<button>➕ Add Expense</button>
+</a>
+
+</div>
+
+<!-- FILTER -->
+<div class="card">
+
+<h2>🔍 Filter Expenses</h2>
+
+<form method="get"
+action="/personal_dashboard">
+
+<select name="category">
+
+<option value="">
+All Categories
+</option>
+
+<option>🍔 Food</option>
+<option>🚗 Travel</option>
+<option>🏠 Rent</option>
+<option>🛍 Shopping</option>
+<option>💊 Medical</option>
+<option>🎓 Education</option>
+<option>💡 Bills</option>
+<option>🎬 Entertainment</option>
+<option>📱 Recharge/Internet</option>
+<option>💼 Work/Office</option>
+<option>📦 Other</option>
+
+</select>
+
+<input type="date"
+name="from_date">
+
+<input type="date"
+name="to_date">
+
+<button>
+Apply Filter
+</button>
+
+</form>
+
+</div>
+
+<!-- ALERTS -->
+<div class="card">
+
+<h2>🔔 Alerts</h2>
+
+{% if alerts %}
+
+{% for a in alerts %}
+
+<p style="color:red;">
+{{ a }}
+</p>
+
+{% endfor %}
+
+{% else %}
+
+<p>
+✅ No alerts
+</p>
+
+{% endif %}
+
+</div>
+
+<!-- EXPENSE TABLE -->
+<div class="card">
+
+<h2>📋 Recent Expenses</h2>
+
+<table>
+
+<tr>
+<th>Category</th>
+<th>Amount</th>
+<th>Date</th>
+<th>Payment</th>
+<th>Notes</th>
+<th>Action</th>
+</tr>
+
+{% if expenses|length == 0 %}
+
+<tr>
+<td colspan="6">
+📭 No expenses added yet
+</td>
+</tr>
+
+{% endif %}
+
+{% for exp in expenses %}
+
+<tr>
+
+<td>{{ exp.category }}</td>
+<td>₹{{ exp.amount }}</td>
+<td>{{ exp.date }}</td>
+<td>{{ exp.payment_mode }}</td>
+<td>{{ exp.notes }}</td>
+
+<td>
+
+<a href="/edit_expense/{{ exp.id }}">
+<button>
+✏ Edit
+</button>
+</a>
+
+<a href="/delete_expense/{{ exp.id }}"
+onclick="return confirm('Delete expense?')">
+
+<button style="
+background:red;
+color:white;
+">
+
+🗑 Delete
+
+</button>
+
+</a>
+
+</td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+<br>
+
+{% if total_expenses > 5 %}
+
+<a href="/all_personal_expenses">
+
+<button>
+📂 View More
+</button>
+
+</a>
+
+{% endif %}
+
+</div>
+
+<!-- PIE CHART -->
+<div class="card">
+
+<h2>📊 Expense Distribution</h2>
+
+<div style="
+width:400px;
+height:400px;
+margin:auto;
+">
+
+<canvas id="chart"></canvas>
+
+</div>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+
+const labels =
+{{ labels | tojson }};
+
+const values =
+{{ values | tojson }};
+
+new Chart(
+document.getElementById(
+'chart'
+), {
+
+type:'pie',
+
+data:{
+
+labels:labels,
+
+datasets:[{
+
+data:values
+
+}]
+
+}
+
+});
+
+</script>
+
+<!-- TREND -->
+<div class="card">
+
+<h2>📈 Monthly Spending Trend</h2>
+
+<div style="
+width:500px;
+height:400px;
+margin:auto;
+">
+
+<canvas id="trendChart">
+</canvas>
+
+</div>
+
+</div>
+
+<script>
+
+new Chart(
+document.getElementById(
+'trendChart'
+), {
+
+type:'line',
+
+data:{
+labels:
+{{ monthly_labels | tojson }},
+
+datasets:[{
+
+label:
+'Monthly Spending',
+
+data:
+{{ monthly_values | tojson }},
+
+fill:false,
+tension:0.3
+
+}]
+},
+
+options:{
+responsive:true,
+maintainAspectRatio:false
+}
+
+});
+
+</script>
+
+<br>
+
+<a href="/report">
+<button>
+📄 Download Report
+</button>
+</a>
+
+<a href="/mode">
+<button>
+🔄 Switch Mode
+</button>
+</a>
+
+<a href="/logout"
+onclick="return confirmLogout();">
+
+<button>
+🚪 Logout
+</button>
+
+</a>
+
+{% endblock %}

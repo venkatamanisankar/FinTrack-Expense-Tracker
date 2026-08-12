@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2>Login</h2>
+
+<form action="/login" method="post">
+
+<input name="email" placeholder="Email" required><br><br>
+
+<input name="password" type="password" placeholder="Password" required><br><br>
+
+<button>Login</button>
+
+</form>
+
+<br>
+
+<a href="/register_page">New user? Register</a>
+
+{% endblock %}

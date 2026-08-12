@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="card">
+
+<h2>All Family Expenses</h2>
+
+<table border="1" width="100%">
+
+<tr>
+<th>Member</th>
+<th>Category</th>
+<th>Amount</th>
+<th>Date</th>
+</tr>
+
+{% for exp in expenses %}
+
+<tr>
+<td>{{ exp.member }}</td>
+<td>{{ exp.category }}</td>
+<td>{{ exp.amount }}</td>
+<td>{{ exp.date }}</td>
+</tr>
+
+{% endfor %}
+
+</table>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h2>Family Setup</h2>
+
+<h3>Create Family</h3>
+
+<form action="/create_family" method="post">
+<input name="name" placeholder="Family Name">
+<button>Create</button>
+</form>
+
+<h3>Join Family</h3>
+
+<form action="/join_family" method="post">
+<input name="family_id" placeholder="Enter Family ID">
+<button>Join</button>
+</form>
+
+{% endblock %}

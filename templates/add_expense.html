@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h2>Add Expense</h2>
+
+<form action="/add_expense" method="post">
+
+<select name="category" required>
+
+<option value="">Select Category</option>
+
+<option>🍔 Food</option>
+<option>🚗 Travel</option>
+<option>🏠 Rent</option>
+<option>🛍 Shopping</option>
+<option>💊 Medical</option>
+<option>🎓 Education</option>
+<option>💡 Bills</option>
+<option>🎬 Entertainment</option>
+<option>📱 Recharge/Internet</option>
+<option>💼 Work/Office</option>
+<option>📦 Other</option>
+
+</select>
+<br><br>
+
+<input type="number" name="amount" placeholder="Amount" required>
+<br><br>
+
+<input type="date" name="date" required>
+<br><br>
+
+<select name="payment_mode">
+<option>Cash</option>
+<option>UPI</option>
+<option>Debit Card</option>
+<option>Credit Card</option>
+<option>Net Banking</option>
+</select>
+
+<br><br>
+
+<input type="text" name="notes" placeholder="Notes">
+
+<br><br>
+
+<button>Add</button>
+
+</form>
+
+{% endblock %}

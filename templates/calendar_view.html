@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<!-- Full Calendar CSS -->
+<link href="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.15/index.global.min.css" rel="stylesheet">
+
+<!-- Full Calendar JS -->
+<script src="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.15/index.global.min.js"></script>
+
+<div class="card">
+
+<h2>📅 Calendar View</h2>
+
+<div id="calendar"></div>
+
+</div>
+
+<script>
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    var calendarEl = document.getElementById("calendar");
+
+    var calendar = new FullCalendar.Calendar(calendarEl, {
+
+        initialView: "dayGridMonth",
+
+        height: 650,
+
+        events: [
+
+            {% for e in expenses %}
+
+            {
+                title: "₹{{ e.amount }} - {{ e.category }}",
+                start: "{{ e.date }}"
+            },
+
+            {% endfor %}
+
+        ]
+
+    });
+
+    calendar.render();
+
+});
+
+</script>
+
+{% endblock %}
